@@ -1,0 +1,79 @@
+.about__bento {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.about__story,
+.about__mission,
+.about__values,
+.about__focus {
+  padding: 1.5rem;
+}
+
+.about__story-inner {
+  display: grid;
+  gap: 1rem;
+  color: var(--text-soft);
+}
+
+.about__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  margin-bottom: 0.85rem;
+  color: var(--accent);
+  box-shadow: var(--neo-out-sm);
+  background: var(--surface);
+}
+
+.about__mission h3,
+.about__values h3,
+.about__focus h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.65rem;
+}
+
+.about__mission p {
+  color: var(--text-soft);
+}
+
+.about__value-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.about__focus-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+@media (min-width: 800px) {
+  .about__bento {
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-areas:
+      'story mission'
+      'story values'
+      'focus focus';
+  }
+
+  .about__story {
+    grid-area: story;
+  }
+
+  .about__mission {
+    grid-area: mission;
+  }
+
+  .about__values {
+    grid-area: values;
+  }
+
+  .about__focus {
+    grid-area: focus;
+  }
+}

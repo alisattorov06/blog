@@ -1,0 +1,101 @@
+<div class="contact-info">
+                <a href="https://github.com/alisattorov06" class="contact-item" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">GitHub</span>
+                        <span class="contact-value">@alisattorov06</span>
+                    </div>
+                </a>
+
+                <a href="https://t.me/sattorov_aliy" class="contact-item" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Telegram</span>
+                        <span class="contact-value">@sattorov_aliy</span>
+                    </div>
+                </a>
+
+                <a href="tel:+998901234567" class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-value">+998 95 188 45 65</span>
+                    </div>
+                </a>
+
+                <a href="mailto:sattorovalixon06@gmail.com" class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">sattorovalixon06@gmail.com</span>
+                    </div>
+                </a>
+
+                <a href="https://instagram.com/sattorov_alixan" class="contact-item" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Instagram</span>
+                        <span class="contact-value">@_sattorov_ali</span>
+                    </div>
+                </a>
+
+                <a href="https://youtube.com/@unofficial_phone" class="contact-item" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">YouTube</span>
+                        <span class="contact-value">@unofficial_phone</span>
+                    </div>
+                </a>
+
+                <a href="www.linkedin.com/in/alixon-sattorov-195470358" class="contact-item" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">Sattorov Alixon</span>
+                    </div>
+                </a>
+
+                <a href="https://twitter.com/sattorov_ali" class="contact-item" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fab fa-x-twitter"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">X Twitter</span>
+                        <span class="contact-value">@sattorov_ali</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://github.com/alisattorov06" class="social-link" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://linkedin.com/in/alixon-sattorov-195470358" class="social-link" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://t.me/sattorov_aliy" class="social-link" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="https://instagram.com/_sattorov_ali" class="social-link">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
