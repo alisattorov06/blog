@@ -22,7 +22,7 @@ export function Footer() {
           <span className="footer__logo">AS</span>
           <div>
             <strong>Alixon Sattorov</strong>
-            <p>Full-Stack Developer & AI Product Builder</p>
+            <p>Sattorov Alixon Sharifxon o&apos;g&apos;li · Full-Stack &amp; AI</p>
           </div>
         </div>
 
@@ -41,7 +41,12 @@ export function Footer() {
           ))}
         </div>
 
-        <p className="footer__copy">© {year} Alixon Sattorov. Soft UI · Neumorphism.</p>
+        <p className="footer__copy">
+          © {year} Alixon Sattorov ·{' '}
+          <a href="https://blog.myimkon.uz" className="focus-ring">
+            blog.myimkon.uz
+          </a>
+        </p>
       </div>
     </footer>
   )

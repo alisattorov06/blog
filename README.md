@@ -1,6 +1,17 @@
-# Alixon Sattorov — Personal Blog
+# Alixon Sattorov — blog.myimkon.uz
 
-Neumorphism Soft UI portfolio & blog (Vite + React + TypeScript).
+Alixon Sattorov (Sattorov Alixon Sharifxon o'g'li) shaxsiy portfolio va blog sayti.
+
+**Live:** https://blog.myimkon.uz
+
+## SEO
+
+- `public/robots.txt`
+- `public/sitemap.xml`
+- Open Graph, Twitter Card, JSON-LD (Person / WebSite)
+
+Google Search Console da domenni tasdiqlang va sitemap yuboring:
+`https://blog.myimkon.uz/sitemap.xml`
 
 ## Run
 
@@ -15,7 +26,3 @@ npm run dev
 npm run build
 npm run preview
 ```
-
-## Deploy
-
-Static output is in `dist/` after `npm run build`.

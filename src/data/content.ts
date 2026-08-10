@@ -1,6 +1,14 @@
 export const profile = {
   name: 'Alixon Sattorov',
+  fullName: "Alixon Sattorov Sharifxon o'g'li",
+  alternateNames: [
+    'Sattorov Alixon',
+    "Sattorov Alixon Sharifxon o'g'li",
+    'Ali Sattorov',
+    'Alixon Sharifxon o‘g‘li Sattorov',
+  ],
   role: 'Full-Stack Developer & AI Product Builder',
+  siteUrl: 'https://blog.myimkon.uz',
   tagline:
     "Real muammolarni texnologiya yordamida hal qiladigan web platformalar, sun'iy intellekt integratsiyalari va avtomatlashtirilgan tizimlar yarataman.",
   university:
@@ -8,7 +16,7 @@ export const profile = {
   mission:
     "Texnologiya yordamida insonlar va tashkilotlarning imkoniyatlarini oshiradigan zamonaviy, qulay va samarali mahsulotlar yaratish.",
   about: [
-    "Men Alixon Sattorov, Full-Stack dasturchi va texnologiya ishqiboziman.",
+    "Men Alixon Sattorov (Sattorov Alixon Sharifxon o'g'li), Full-Stack dasturchi va texnologiya ishqiboziman.",
     "Dasturlashga bo'lgan qiziqishim oddiy veb sahifalar yaratishdan boshlangan bo'lsa-da, bugungi kunda murakkab web platformalar, AI integratsiyalari, ma'lumotlar bazalari va avtomatlashtirilgan tizimlar ustida ishlamoqdaman.",
     "Hozirda Farg'ona davlat texnika universitetining Axborot texnologiyalari va telekommunikatsiyalar fakultetida Kompyuter injiniringi yo'nalishida tahsil olaman.",
     "Men uchun dasturlash shunchaki kod yozish emas. Bu — muammoni tahlil qilish, samarali yechim topish va odamlarning ishini osonlashtiradigan mahsulot yaratish jarayonidir.",
