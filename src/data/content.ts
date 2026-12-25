@@ -101,7 +101,7 @@ export const timeline = [
   {
     year: '2026',
     title: 'National AI Hackathon',
-    text: "Farg'ona bosqichida MyImkon loyihasi bilan 3-o'rinni egalladik va 10 000 000 so'mlik sertifikat oldik.",
+    text: "Farg'ona bosqichida jamoamiz bilan MyImkon loyihasini yaratib, hakamlarga taqdim etdik.",
   },
   {
     year: '2026',

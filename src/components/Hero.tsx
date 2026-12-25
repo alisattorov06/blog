@@ -49,8 +49,7 @@ export function Hero() {
 
       <div className="hero__foot">
         <p>
-          Farg'onalik Full-Stack dasturchi. Web platformalar va AI tizimlar quraman. National AI Hackathon'da
-          3-o'rin sohibi.
+          Farg'onalik Full-Stack dasturchi. Web platformalar va AI tizimlar quraman.
         </p>
         <div className="hero__cta">
           <MagneticLink href="#contact" className="btn btn--solid">
