@@ -213,9 +213,11 @@ main, .footer { position: relative; z-index: 1; }
 
 @media (max-width: 1240px) {
   .nav__burger { display: grid; }
-  .nav__links { position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 80px var(--gutter) 30px; background: var(--bg); visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; font: 800 clamp(2rem, 7.5svh, 3.2rem) / 1 var(--display); }
+  .nav__links { position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: stretch; gap: 0; padding: 84px var(--gutter) 28px; overflow-y: auto; background: var(--bg); visibility: hidden; opacity: 0; transition: opacity 0.25s, visibility 0.25s; font-size: 1.125rem; font-weight: 500; }
   .nav.is-open .nav__links { visibility: visible; opacity: 1; }
-  .nav__links .nav__cv { margin-top: 18px; font: 600 1rem/1.5 Onest, sans-serif; }
+  .nav__links a:not(.nav__cv) { padding: clamp(8px, 1.55svh, 13px) 0; border-bottom: 1px solid var(--line); background: none; transition: color 0.2s; }
+  .nav__links a:not(.nav__cv):is(:hover, :active) { color: var(--accent); }
+  .nav__links .nav__cv { margin-top: clamp(14px, 2.6svh, 24px); padding: clamp(8px, 1.55svh, 13px) 16px; font-weight: 600; text-align: center; }
   .contact__links { grid-template-columns: 1fr 1fr; }
 }
 
