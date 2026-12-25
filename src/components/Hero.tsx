@@ -1,86 +1,66 @@
-import './Hero.css'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { profile } from '../data/content'
 import { MagneticLink } from './MagneticButton'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDownRight } from 'lucide-react'
-import { useRef } from 'react'
+
+const ease = [0.16, 1, 0.3, 1] as const
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  })
-  const y = useTransform(scrollYProgress, [0, 1], [0, 80])
-  const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0])
-  const mediaX = useTransform(scrollYProgress, [0, 1], [0, 40])
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '30%'])
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 0.86])
+  const portraitFade = useTransform(scrollYProgress, [0.35, 0.85], [1, 0])
+  const nameY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-45%'])
 
   return (
-    <section id="top" className="hero" ref={ref}>
-      <div className="hero__mesh" aria-hidden />
-
-      <motion.div className="hero__media" style={{ x: mediaX, opacity: fade }}>
-        <div className="hero__media-glow" aria-hidden />
-        <img
-          src="/alixon_portrait.svg"
-          alt=""
-          className="hero__portrait"
-          aria-hidden
+    <section id="top" className="hero" ref={ref} data-shot="hero">
+      <motion.div className="hero__figure" style={{ y: portraitY, scale: portraitScale, opacity: portraitFade }}>
+        <motion.img
+          src="/alixon-portrait.webp"
+          alt="Alixon Sattorov portreti"
+          width="816"
+          height="996"
+          fetchPriority="high"
+          initial={reduce ? false : { opacity: 0, y: 90 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.3, ease }}
         />
-        <div className="hero__media-shade" aria-hidden />
       </motion.div>
 
-      <motion.div className="hero__content container" style={{ y, opacity: fade }}>
-        <motion.p
-          className="hero__kicker"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        >
-          Full-Stack · AI Product Builder
-        </motion.p>
+      <motion.h1 className="hero__name" style={{ y: nameY }} aria-label={profile.name}>
+        {profile.name.split(' ').map((word, w) => (
+          <span className="hero__word" key={word} aria-hidden>
+            {[...word].map((letter, i) => (
+              <motion.span
+                key={i}
+                initial={reduce ? false : { y: '105%', rotateX: -80 }}
+                animate={{ y: '0%', rotateX: 0 }}
+                transition={{ duration: 1.1, delay: 0.25 + (w * 6 + i) * 0.035, ease }}
+              >
+                {letter}
+              </motion.span>
+            ))}
+          </span>
+        ))}
+      </motion.h1>
 
-        <motion.h1
-          className="hero__brand"
-          initial={{ opacity: 0, y: 36, filter: 'blur(10px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="hero__brand-line">Alixon</span>
-          <span className="hero__brand-line hero__brand-line--accent">Sattorov</span>
-        </motion.h1>
-
-        <motion.p
-          className="hero__lead"
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.7 }}
-        >
-          Real muammolarni AI va web texnologiyalar bilan yechaman — foydali
-          mahsulotlar uchun.
-        </motion.p>
-
-        <motion.div
-          className="hero__cta"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.65 }}
-        >
-          <MagneticLink href="#projects" className="neo-btn neo-btn--primary focus-ring">
-            Loyihalar
-            <ArrowDownRight size={18} />
+      <div className="hero__foot">
+        <p>
+          Farg'onalik Full-Stack dasturchi. Web platformalar va AI tizimlar quraman. National AI Hackathon'da
+          3-o'rin sohibi.
+        </p>
+        <div className="hero__cta">
+          <MagneticLink href="#contact" className="btn btn--solid">
+            Bog'lanish <ArrowUpRight size={18} aria-hidden />
           </MagneticLink>
-          <MagneticLink href="#contact" className="neo-btn focus-ring">
-            Bog'lanish
+          <MagneticLink href="#skills" className="btn">
+            Ko'nikmalarni ko'rish <ArrowDown size={18} aria-hidden />
           </MagneticLink>
-        </motion.div>
-      </motion.div>
-
-      <a href="#about" className="hero__scroll focus-ring" aria-label="Pastga scroll">
-        <span />
-      </a>
-
-      <span className="sr-only">{profile.name} — {profile.role}</span>
+        </div>
+      </div>
     </section>
   )
 }

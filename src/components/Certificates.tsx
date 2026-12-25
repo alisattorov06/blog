@@ -1,70 +1,112 @@
-import './Certificates.css'
+import { useRef, useState } from 'react'
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { certificates } from '../data/content'
-import { Reveal, Stagger, StaggerItem } from './Reveal'
-import { Award, FileText } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { dwell } from '../dwell'
+import { Lightbox } from './Lightbox'
 
-const categories = ['Barchasi', 'AI', 'Startup', 'Google', 'Academic', 'Marketing'] as const
+const categories = ['Barchasi', ...new Set(certificates.map((c) => c.category))]
+const STEP = 40 // degrees between neighbours, nine cards per turn
+const RISE = 60 // px each card sits below the previous one
 
 export function Certificates() {
-  const [active, setActive] = useState<(typeof categories)[number]>('Barchasi')
+  const [category, setCategory] = useState(categories[0])
+  const [active, setActive] = useState(0)
+  const [opened, setOpened] = useState(certificates[0])
+  const ref = useRef<HTMLElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const reduce = useReducedMotion()
 
-  const filtered = useMemo(
-    () =>
-      active === 'Barchasi'
-        ? certificates
-        : certificates.filter((c) => c.category === active),
-    [active],
+  const list = category === categories[0] ? certificates : certificates.filter((c) => c.category === category)
+  const last = list.length - 1
+  const current = list[Math.min(active, last)]
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const position = useTransform(scrollYProgress, (p) => dwell(p, last))
+  const smooth = useSpring(position, { stiffness: 90, damping: 22, mass: 0.6 })
+  const transform = useTransform(
+    smooth,
+    (p) => `translateZ(calc(var(--r) * -1)) translateY(${-p * RISE}px) rotateY(${-p * STEP}deg)`,
   )
+  useMotionValueEvent(smooth, 'change', (p) => setActive(Math.max(0, Math.min(last, Math.round(p)))))
+
+  function scrollToCard(i: number) {
+    const el = ref.current!
+    const top = el.getBoundingClientRect().top + scrollY
+    scrollTo({ top: top + (i / Math.max(1, last)) * (el.offsetHeight - innerHeight), behavior: 'instant' })
+  }
 
   return (
-    <section id="certs" className="section certs">
-      <div className="container">
-        <Reveal>
-          <p className="section-eyebrow">Sertifikatlar</p>
-          <h2 className="section-title">{certificates.length}+ tasdiqlangan kurs</h2>
-          <p className="section-lead">
-            AI, startup, Google workspace va akademik yo'nalishlardagi sertifikatlar —
-            PDF ko'rinishida ochiladi.
-          </p>
-        </Reveal>
-
-        <Reveal className="certs__filters">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              className={`certs__filter focus-ring ${active === cat ? 'is-active' : ''}`}
-              onClick={() => setActive(cat)}
-            >
-              {cat}
-            </button>
-          ))}
-        </Reveal>
-
-        <Stagger className="certs__grid" key={active}>
-          {filtered.map((c) => (
-            <StaggerItem key={c.file}>
-              <a
-                href={c.file}
-                target="_blank"
-                rel="noreferrer"
-                className="certs__card neo focus-ring"
+    <section
+      id="certs"
+      className={`certs ${reduce ? 'certs--flat' : ''}`}
+      ref={ref}
+      style={reduce ? undefined : { height: `${100 + last * 13}vh` }}
+     
+    >
+      <div className="certs__pin">
+        <div className="wrap certs__head">
+          <h2>{certificates.length} ta sertifikat</h2>
+          <div className="certs__filters" role="group" aria-label="Sertifikat yo'nalishi">
+            {categories.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={c === category}
+                onClick={() => {
+                  setCategory(c)
+                  setActive(0)
+                  if (!reduce) scrollToCard(0)
+                }}
               >
-                <span className="certs__badge">
-                  <Award size={16} />
-                  {c.category}
-                </span>
-                <h3>{c.title}</h3>
-                <span className="certs__open">
-                  <FileText size={14} />
-                  PDF ochish
-                </span>
-              </a>
-            </StaggerItem>
-          ))}
-        </Stagger>
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="certs__space">
+          <motion.ul className="certs__helix" style={reduce ? undefined : { transform }}>
+            {list.map((c, i) => (
+              <li
+                key={c.id}
+                className={i === active ? 'is-active' : ''}
+                style={
+                  reduce ? undefined : { transform: `translate(-50%, -50%) rotateY(${i * STEP}deg) translateY(${i * RISE}px) translateZ(var(--r))` }
+                }
+              >
+                <button
+                  type="button"
+                  aria-label={`${c.title}, ${c.issuer}`}
+                  onFocus={(e) => {
+                    if (!reduce && e.currentTarget.matches(':focus-visible')) scrollToCard(i)
+                  }}
+                  onClick={() => {
+                    setOpened(c)
+                    dialog.current!.showModal()
+                  }}
+                >
+                  <img src={`/certificates/${c.id}.webp`} alt="" loading="lazy" decoding="async" />
+                </button>
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        {!reduce && (
+          <div className="wrap certs__now">
+            <p className="certs__title">{current.title}</p>
+            <p>{current.issuer}</p>
+          </div>
+        )}
       </div>
+
+      <Lightbox
+        ref={dialog}
+        src={`/certificates/${opened.id}.webp`}
+        title={opened.title}
+        note={opened.issuer}
+        pdf={`/certificates/${opened.id}.pdf`}
+      />
     </section>
   )
 }

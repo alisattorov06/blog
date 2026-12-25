@@ -8,7 +8,7 @@ export const profile = {
     'Alixon Sharifxon o‘g‘li Sattorov',
   ],
   role: 'Full-Stack Developer & AI Product Builder',
-  siteUrl: 'https://blog.myimkon.uz',
+  siteUrl: 'https://myimkon.uz',
   tagline:
     "Real muammolarni texnologiya yordamida hal qiladigan web platformalar, sun'iy intellekt integratsiyalari va avtomatlashtirilgan tizimlar yarataman.",
   university:
@@ -53,7 +53,6 @@ export const skills = {
     'Role Based Access Control',
   ],
   Database: ['SQLite', 'SQL Query Optimization', 'Data Modeling'],
-  DevOps: ['Git', 'GitHub', 'Render', 'Netlify', 'Linux Environment'],
   AI: [
     'Gemini API',
     'OpenAI API',
@@ -61,6 +60,7 @@ export const skills = {
     'AI Test Generation',
     'Workflow Automation',
   ],
+  DevOps: ['Git', 'GitHub', 'Render', 'Netlify', 'Linux Environment'],
 }
 
 export const projects = [
@@ -68,7 +68,7 @@ export const projects = [
     id: 'quizlab',
     name: 'QuizLab',
     url: 'https://quizlab.uz/',
-    logo: '/quizlab-logo.png',
+    logo: '/quizlab-logo.webp',
     year: '2025',
     accent: '#2563eb',
     description:
@@ -80,27 +80,14 @@ export const projects = [
       'Natijalar analitikasi',
     ],
   },
-  {
-    id: 'myimkon',
-    name: 'MyImkon',
-    url: 'https://myimkon.uz',
-    logo: '/my-imkon-logo.svg',
-    year: '2025 — Hozir',
-    accent: '#1f7cff',
-    description:
-      "Sun'iy intellekt asosidagi HR platforma. Kompaniyalarga vakansiyalar yaratish, nomzodlarni qabul qilish va AI yordamida eng mos nomzodlarni aniqlash imkonini beradi.",
-    features: [
-      'Vakansiyalar boshqaruvi',
-      'AI test yaratish',
-      'Nomzodlarni avtomatik saralash',
-      '100 ballik baholash tizimi',
-      'HR analitikasi',
-      'Kredit asosidagi biznes model',
-    ],
-  },
 ]
 
 export const timeline = [
+  {
+    year: '2022',
+    title: 'Dvigatel diagnostikasi',
+    text: "Namangandagi 2-son kasb-hunar kollejida avtomobil dvigatellarini diagnostika qilish va ta'mirlashni o'rgandim.",
+  },
   {
     year: '2024',
     title: "Universitetga qabul",
@@ -112,9 +99,19 @@ export const timeline = [
     text: 'QuizLab platformasini ishlab chiqdim. Online testlar, baholash va sertifikatlar tizimi yaratildi.',
   },
   {
-    year: '2025',
-    title: 'MyImkon',
-    text: "MyImkon loyihasini ishlab chiqishni boshladim — AI yordamida nomzodlarni saralash va HR jarayonlarini optimallashtirish.",
+    year: '2026',
+    title: 'National AI Hackathon',
+    text: "Farg'ona bosqichida MyImkon loyihasi bilan 3-o'rinni egalladik va 10 000 000 so'mlik sertifikat oldik.",
+  },
+  {
+    year: '2026',
+    title: 'PremiumSoft',
+    text: "Farg'onadagi PremiumSoft kompaniyasida Frontend dasturchi sifatida ish boshladim.",
+  },
+  {
+    year: '2026',
+    title: 'ICPC Uzbekistan',
+    text: "Xalqaro dasturlash musobaqasining O'zbekiston saralash bosqichida Honorable Mention oldim.",
   },
   {
     year: 'Hozir',
@@ -123,102 +120,38 @@ export const timeline = [
   },
 ]
 
+/** `id` names both files: /certificates/<id>.pdf and /certificates/<id>.webp */
 export const certificates = [
-  {
-    title: 'AI for Business Professionals',
-    file: '/certificate/AI for Business Professionals.pdf',
-    category: 'AI',
-  },
-  {
-    title: 'Besh Million Prompter',
-    file: '/certificate/ALIXON SATTOROV SHARIFXON O‘G‘LI BESH MILLION PROMPTER.pdf',
-    category: 'AI',
-  },
-  {
-    title: 'Become a Founder',
-    file: '/certificate/Become a founder.pdf',
-    category: 'Startup',
-  },
-  {
-    title: 'Idea to MVP',
-    file: '/certificate/Idea to MVP.pdf',
-    category: 'Startup',
-  },
-  {
-    title: 'MVP to Monetization',
-    file: '/certificate/MVP to Monetization.pdf',
-    category: 'Startup',
-  },
-  {
-    title: 'Startup School',
-    file: '/certificate/Startup  school.pdf',
-    category: 'Startup',
-  },
-  {
-    title: "Startup g'oyasini topish va baholash",
-    file: "/certificate/Startup g'oyasini topish va baholash.pdf",
-    category: 'Startup',
-  },
-  {
-    title: 'Startup Rakurs',
-    file: '/certificate/Startup rakurs.pdf',
-    category: 'Startup',
-  },
-  {
-    title: 'AICoders',
-    file: "/certificate/Sattorov Alixon Sharifxon o'g'li AICoders.pdf",
-    category: 'AI',
-  },
-  {
-    title: 'Build AI Apps with ChatGPT, DALL·E & GPT-4',
-    file: "/certificate/Sattorov Alixon Sharifxon o'g'li scrimba Build AI Apps with ChatGPT, Dall-E, and GPT-4.pdf",
-    category: 'AI',
-  },
-  {
-    title: 'University of Colorado Boulder',
-    file: "/certificate/Sattorov Alixon Sharifxon o'g'li University of Colorado Boulder.pdf",
-    category: 'Academic',
-  },
-  {
-    title: 'The Economics of AI — University of Virginia',
-    file: "/certificate/Sattorov Alixon Sharifxon o'g'li University Virginia The Economics of AI.pdf",
-    category: 'AI',
-  },
-  {
-    title: 'Google Calendar',
-    file: "/certificate/Sattorov Alixon Sharifxon o'g';i certificat google calendar.pdf",
-    category: 'Google',
-  },
-  {
-    title: 'Google Docs',
-    file: "/certificate/Sattorov Alixon Sharifxon o'g'li certificat google docs.pdf",
-    category: 'Google',
-  },
-  {
-    title: 'Google Drive',
-    file: "/certificate/Sattorov Alixon Sharifxon o'g'li certificat google drive.pdf",
-    category: 'Google',
-  },
-  {
-    title: 'Google Gemini',
-    file: "/certificate/Sattorov Alixon Sharifxon o'g'li certificat google gemini.pdf",
-    category: 'Google',
-  },
-  {
-    title: 'Google Gmail',
-    file: "/certificate/Sattorov Alixon Sharifxon o'g'li certificat google gmail.pdf",
-    category: 'Google',
-  },
-  {
-    title: 'Google Sheets',
-    file: "/certificate/Sattorov Alixon Sharifxon o'g'li certificat google sheets.pdf",
-    category: 'Google',
-  },
-  {
-    title: 'SMM Sertifikat',
-    file: '/certificate/SMM Sertifikat_Alixon_Sattorov.pdf',
-    category: 'Marketing',
-  },
+  { id: 'icpc-2026', title: "ICPC Uzbekistan: Honorable Mention", issuer: 'ICPC Foundation, 2026', category: 'Tanlov' },
+  { id: 'ai500-hackathon', title: "AI500! Hackathon, 1-bosqich", issuer: 'Agrobank, 2025', category: 'Tanlov' },
+  { id: 'five-million-ai-leaders', title: "Five Million AI Leaders", issuer: 'Dubai Future Foundation, 2026', category: 'AI' },
+  { id: 'scrimba-ai-apps', title: "Build AI Apps with ChatGPT, DALL·E and GPT-4", issuer: 'Scrimba, 2025', category: 'AI' },
+  { id: 'virginia-economics-of-ai', title: "The Economics of AI", issuer: 'University of Virginia, 2025', category: 'AI' },
+  { id: 'google-generative-ai', title: "Introduction to Generative AI", issuer: 'Google Cloud, 2025', category: 'AI' },
+  { id: 'hp-ai-business', title: "AI for Business Professionals", issuer: 'HP LIFE, 2025', category: 'AI' },
+  { id: 'smm-ai-savodxon', title: "SMM AI Savodxon", issuer: 'Aloqabank', category: 'AI' },
+  { id: '35000-tashabbus', title: "35 000 tashabbus", issuer: 'Milliy yoshlar tashabbusi platformasi, 2026', category: 'Tanlov' },
+  { id: 'startup-school', title: "Startup School", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'become-a-founder', title: "Become a Founder", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'idea-to-mvp', title: "Idea to MVP", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'mvp-to-monetization', title: "MVP to Monetization", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'customer-discovery', title: "Customer Discovery: mijozlarni o'rganish", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'custdev-launch', title: "CustDev, Launch va Biznes Modellar", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'art-of-pitch', title: "The Art of Pitch", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'investitsiya-jalb-qilish', title: "Investitsiya jalb qilish", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'biznes-angellar', title: "Biznes angellar: startapning birinchi sherigi", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'sotuv-kursi', title: "Asoschilar uchun sotuv kursi", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'jamoa-shakllantirish', title: "Jamoa shakllantirish", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'hunting-va-boshqaruv', title: "Hunting va boshqaruv", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'startup-goyasi', title: "Startup g'oyasini topish va baholash", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'startup-rakurs', title: "Startup Rakurs", issuer: 'Debocha, 2026', category: 'Startup' },
+  { id: 'google-sheets', title: "Google Sheets", issuer: 'Google Cloud, 2025', category: 'Google' },
+  { id: 'google-docs', title: "Google Docs", issuer: 'Google Cloud, 2025', category: 'Google' },
+  { id: 'google-drive', title: "Google Drive", issuer: 'Google Cloud, 2025', category: 'Google' },
+  { id: 'google-calendar', title: "Google Calendar", issuer: 'Google Cloud, 2025', category: 'Google' },
+  { id: 'google-gmail', title: "Gmail", issuer: 'Google Cloud, 2025', category: 'Google' },
+  { id: 'colorado-teamwork', title: "Teamwork Skills: Communicating Effectively in Groups", issuer: 'University of Colorado Boulder, 2025', category: 'Boshqa' },
+  { id: 'rework-biznes-sahifa', title: "Akkaunt va biznes sahifa ochish", issuer: 'Rework, 2026', category: 'Boshqa' },
 ]
 
 export const contacts = [
@@ -235,7 +168,7 @@ export const contacts = [
     icon: 'telegram' as const,
   },
   {
-    label: 'Phone',
+    label: 'Telefon',
     value: '+998 95 188 45 65',
     href: 'tel:+998951884565',
     icon: 'phone' as const,
@@ -278,26 +211,44 @@ export const blogPosts = [
     title: 'AI asosidagi HR — recruiting kelajagi',
     excerpt:
       "MyImkon tajribasidan: sun'iy intellekt nomzodlarni qanday saralaydi va HR jamoalarining ish yukini qanday kamaytiradi.",
-    date: '2025-11-12',
     tag: 'AI · HR',
-    readTime: '6 min',
   },
   {
     slug: 'mvp-dan-monetizatsiyaga',
     title: "MVP dan monetizatsiyaga: Startup yo'li",
     excerpt:
       "G'oyani tekshirish, MVP yaratish va kredit asosidagi biznes modelni qurish haqida amaliy fikrlar.",
-    date: '2025-08-20',
     tag: 'Startup',
-    readTime: '5 min',
   },
   {
     slug: 'quizlab-orqasidagi-fikr',
     title: 'QuizLab: ta\'limni avtomatlashtirish',
     excerpt:
       'Online testlar, baholash va sertifikatlar — oddiy muammoni professional platformaga aylantirish jarayoni.',
-    date: '2025-05-04',
     tag: 'Product',
-    readTime: '4 min',
   },
+]
+
+export const hackathon = {
+  event: 'National AI Hackathon: Fergana',
+  place: "3-o'rin",
+  date: '2026-yil 20–23-may',
+  venue: "Farg'ona IT Park",
+  prize: "10 000 000 so'm",
+  text: "Jamoamiz bilan MyImkon'ni taqdim etdik. U kompaniyalarga vakansiya ochish, AI yordamida test tuzish va mos nomzodlarni saralashda yordam beradi.",
+}
+
+/** `id` names the file: /gallery/alixon-sattorov-<id>.webp */
+export const gallery = [
+  { id: "hackathon-jamoa", title: "National AI Hackathon, jamoa ish joyida", width: 1600, height: 1200 },
+  { id: "hackathon-3-orin", title: "3-o'rin sertifikati bilan", width: 1200, height: 1600 },
+  { id: "hackathon-ish-jarayoni", title: "National AI Hackathon, ish jarayoni", width: 1600, height: 1067 },
+  { id: "hackathon-fergana", title: "National AI Hackathon: Fergana", width: 1600, height: 1200 },
+  { id: "mustaqillik-35-yil", title: "Mustaqillikning 35 yilligi, taqdirlash marosimi", width: 1280, height: 851 },
+  { id: "yil-talabasi-2026", title: "«Yil talabasi 2026» tanlovi, taqdimot", width: 1600, height: 1066 },
+  { id: "it-park-fargona", title: "Farg'ona IT Park", width: 1280, height: 960 },
+  { id: "talabalar-murojaati", title: "Talabalar murojaatlari platformasi taqdimoti", width: 1600, height: 1066 },
+  { id: "taqdimot", title: "«Yil talabasi 2026», auditoriya oldida", width: 1600, height: 1066 },
+  { id: "uchrashuv", title: "Uchrashuv", width: 1600, height: 1066 },
+  { id: "davra-suhbati", title: "Davra suhbati", width: 1280, height: 851 },
 ]

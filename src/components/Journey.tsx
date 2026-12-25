@@ -1,36 +1,34 @@
-import './Journey.css'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { timeline } from '../data/content'
-import { Reveal, Stagger, StaggerItem } from './Reveal'
+
+function Entry({ item }: { item: (typeof timeline)[number] }) {
+  const ref = useRef<HTMLLIElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.6'] })
+  const rotateX = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : -75, 0])
+
+  return (
+    <li ref={ref}>
+      <motion.div className="journey__row" style={{ rotateX }}>
+        <span className="journey__year">{item.year}</span>
+        <h3>{item.title}</h3>
+        <p>{item.text}</p>
+      </motion.div>
+    </li>
+  )
+}
 
 export function Journey() {
   return (
-    <section id="journey" className="section journey">
-      <div className="container">
-        <Reveal>
-          <p className="section-eyebrow">Tajriba</p>
-          <h2 className="section-title">Yo'l xaritasi</h2>
-          <p className="section-lead">
-            2024 dan hozirgacha — o'qish, mahsulot yaratish va AI recruiting yo'nalishi.
-          </p>
-        </Reveal>
-
-        <div className="journey__track neo-in">
-          <Stagger className="journey__list">
-            {timeline.map((item, i) => (
-              <StaggerItem key={`${item.year}-${item.title}`} className="journey__item">
-                <div className="journey__node">
-                  <span className="journey__dot" />
-                  {i < timeline.length - 1 && <span className="journey__line" />}
-                </div>
-                <article className="journey__card neo">
-                  <span className="journey__year">{item.year}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
+    <section id="journey" className="journey paper">
+      <div className="wrap">
+        <h2>Bosib o'tgan yo'lim</h2>
+        <ol>
+          {timeline.map((item) => (
+            <Entry key={item.title} item={item} />
+          ))}
+        </ol>
       </div>
     </section>
   )

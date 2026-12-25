@@ -1,64 +1,54 @@
-import './Projects.css'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { projects } from '../data/content'
-import { Reveal, Stagger, StaggerItem } from './Reveal'
 import { MagneticLink } from './MagneticButton'
-import { ExternalLink, Layers } from 'lucide-react'
 
 export function Projects() {
+  const project = projects[0]
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const on = reduce ? 0 : 1
+  const rotateX = useTransform(scrollYProgress, [0, 0.5], [48 * on, 0])
+  const rotateY = useTransform(scrollYProgress, [0, 0.5, 1], [-22 * on, -8 * on, 6 * on])
+  const z = useTransform(scrollYProgress, [0, 0.5], [-420 * on, 0])
+  const phoneY = useTransform(scrollYProgress, [0, 0.5, 1], [260 * on, 0, -70 * on])
+
   return (
-    <section id="projects" className="section projects">
-      <div className="container">
-        <Reveal>
-          <p className="section-eyebrow">Loyihalar</p>
-          <h2 className="section-title">Ishlab chiqqan mahsulotlar</h2>
-          <p className="section-lead">
-            Real foydalanuvchilar uchun ishlaydigan platformalar — ta'limdan HR
-            texnologiyalarigacha.
-          </p>
-        </Reveal>
-
-        <Stagger className="projects__grid">
-          {projects.map((p, i) => (
-            <StaggerItem key={p.id} className={`projects__card neo-lg ${i % 2 ? 'projects__card--alt' : ''}`}>
-              <div className="projects__top">
-                <div className="projects__logo neo-sm">
-                  <img src={p.logo} alt={`${p.name} logo`} />
-                </div>
-                <div>
-                  <span className="projects__year">{p.year}</span>
-                  <h3>{p.name}</h3>
-                </div>
-              </div>
-
-              <p className="projects__desc">{p.description}</p>
-
-              <ul className="projects__features">
-                {p.features.map((f) => (
-                  <li key={f} className="chip chip--inset">
-                    <Layers size={12} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-
-              <MagneticLink
-                href={p.url}
-                target="_blank"
-                rel="noreferrer"
-                className="neo-btn neo-btn--primary focus-ring projects__link"
-              >
-                Saytga o'tish
-                <ExternalLink size={16} />
-              </MagneticLink>
-
-              <div
-                className="projects__glow"
-                style={{ background: `radial-gradient(circle, ${p.accent}33, transparent 70%)` }}
-                aria-hidden
-              />
-            </StaggerItem>
-          ))}
-        </Stagger>
+    <section id="projects" className="project" data-shot="project">
+      <div className="wrap">
+        <div className="project__head">
+          <h2>
+            <img src={project.logo} alt="" width="219" height="256" />
+            {project.name}
+          </h2>
+          <p>{project.description}</p>
+        </div>
+        <div className="project__stage" ref={ref}>
+          <motion.div className="project__rig" style={{ rotateX, rotateY, z }}>
+            <img className="project__desktop" src="/quizlab-desktop.webp" alt="QuizLab bosh sahifasi" width="1440" height="900" loading="lazy" />
+            <motion.img
+              className="project__phone"
+              style={{ y: phoneY, z: 110 }}
+              src="/quizlab-mobile.webp"
+              alt="QuizLab telefonda"
+              width="390"
+              height="844"
+              loading="lazy"
+            />
+          </motion.div>
+        </div>
+        <div className="project__foot">
+          <ul>
+            {project.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+          <MagneticLink href={project.url} target="_blank" rel="noreferrer" className="btn btn--solid">
+            QuizLab saytini ochish <ArrowUpRight size={18} aria-hidden />
+          </MagneticLink>
+        </div>
       </div>
     </section>
   )

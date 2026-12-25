@@ -1,4 +1,3 @@
-import './ScrollProgress.css'
 import { motion, useScroll, useSpring } from 'framer-motion'
 
 export function ScrollProgress() {

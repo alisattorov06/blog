@@ -21,3 +21,6 @@ project.txt
 /quizlab-logo.png
 /sattorov_cv.pdf
 tsconfig.tsbuildinfo
+
+# Original photos; compressed copies live in public/gallery
+/photo_my/

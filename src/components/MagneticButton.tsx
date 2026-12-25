@@ -14,7 +14,7 @@ type Props = HTMLMotionProps<'button'> & {
 
 export function MagneticButton({
   children,
-  className = 'neo-btn focus-ring',
+  className = 'btn',
   strength = 0.35,
   ...rest
 }: Props) {
@@ -64,7 +64,7 @@ type LinkProps = HTMLMotionProps<'a'> & {
 
 export function MagneticLink({
   children,
-  className = 'neo-btn focus-ring',
+  className = 'btn',
   strength = 0.28,
   ...rest
 }: LinkProps) {

@@ -1,6 +1,5 @@
-import './Contact.css'
-import { contacts, profile } from '../data/content'
-import { Reveal, Stagger, StaggerItem } from './Reveal'
+import { contacts } from '../data/content'
+import { Reveal } from './Reveal'
 import { MagneticButton } from './MagneticButton'
 import {
   Github,
@@ -52,93 +51,45 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="section contact">
-      <div className="container">
-        <Reveal>
-          <p className="section-eyebrow">Bog'lanish</p>
-          <h2 className="section-title">Birgalikda quramiz</h2>
-          <p className="section-lead">
-            Yangi loyiha, hamkorlik yoki texnologik g'oya ustida suhbatlashmoqchi
-            bo'lsangiz — yozing. Har bir loyiha men uchun yangi imkoniyat.
-          </p>
+    <section id="contact" className="contact" data-shot="contact">
+      <div className="wrap contact__grid">
+        <Reveal className="contact__main">
+          <h2>Birga quramiz</h2>
+          <p>Yangi loyiha, hamkorlik yoki g'oyangiz bo'lsa, yozing.</p>
+          <form className="contact__form" onSubmit={onSubmit}>
+            <label>
+              Ism
+              <input name="name" type="text" required autoComplete="name" />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" required autoComplete="email" />
+            </label>
+            <label className="contact__message">
+              Xabar
+              <textarea name="message" required rows={3} />
+            </label>
+            <MagneticButton type="submit" className="btn btn--solid">
+              Emailda yuborish <Mail size={18} aria-hidden />
+            </MagneticButton>
+            {sent && <p role="status">Email dasturingiz ochildi. Xabarni o'sha yerdan yuboring.</p>}
+          </form>
         </Reveal>
-
-        <div className="contact__layout">
-          <Stagger className="contact__grid">
-            {contacts.map((c) => {
-              const Icon = c.icon === 'twitter' ? XIcon : iconMap[c.icon]
-              return (
-                <StaggerItem key={c.label}>
-                  <a
-                    href={c.href}
-                    target={c.href.startsWith('http') ? '_blank' : undefined}
-                    rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
-                    className="contact__item neo focus-ring"
-                  >
-                    <span className="contact__icon">
-                      <Icon size={18} />
-                    </span>
-                    <span className="contact__text">
-                      <span className="contact__label">{c.label}</span>
-                      <span className="contact__value">{c.value}</span>
-                    </span>
-                  </a>
-                </StaggerItem>
-              )
-            })}
-          </Stagger>
-
-          <Reveal delay={0.1} className="contact__form-wrap neo-lg">
-            <h3>Xabar yuborish</h3>
-            <p className="contact__form-lead">
-              Forma email mijozingizni ochadi — to'g'ridan-to'g'ri{' '}
-              {profile.name} ga yuboriladi.
-            </p>
-            <form className="contact__form" onSubmit={onSubmit}>
-              <label className="contact__field">
-                <span>Ism</span>
-                <input
-                  className="neo-in focus-ring"
-                  name="name"
-                  type="text"
-                  required
-                  placeholder="Ismingiz"
-                  autoComplete="name"
-                />
-              </label>
-              <label className="contact__field">
-                <span>Email</span>
-                <input
-                  className="neo-in focus-ring"
-                  name="email"
-                  type="email"
-                  required
-                  placeholder="email@example.com"
-                  autoComplete="email"
-                />
-              </label>
-              <label className="contact__field">
-                <span>Xabar</span>
-                <textarea
-                  className="neo-in focus-ring"
-                  name="message"
-                  required
-                  rows={4}
-                  placeholder="Loyiha yoki g'oya haqida qisqacha..."
-                />
-              </label>
-              <MagneticButton type="submit" className="neo-btn neo-btn--primary focus-ring">
-                <Mail size={16} />
-                Yuborish
-              </MagneticButton>
-              {sent && (
-                <p className="contact__toast" role="status">
-                  Email oynasi ochildi. Rahmat!
-                </p>
-              )}
-            </form>
-          </Reveal>
-        </div>
+        <ul className="contact__links">
+          {contacts.map((c) => {
+            const Icon = c.icon === 'twitter' ? XIcon : iconMap[c.icon]
+            const external = c.href.startsWith('http')
+            return (
+              <li key={c.label}>
+                <a href={c.href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
+                  <Icon size={18} />
+                  <span>{c.label}</span>
+                  <span>{c.value}</span>
+                </a>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )

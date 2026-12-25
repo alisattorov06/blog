@@ -1,8 +1,8 @@
-# Alixon Sattorov — blog.myimkon.uz
+# Alixon Sattorov — myimkon.uz
 
 Alixon Sattorov (Sattorov Alixon Sharifxon o'g'li) shaxsiy portfolio va blog sayti.
 
-**Live:** https://blog.myimkon.uz
+**Live:** https://myimkon.uz
 
 ## SEO
 
@@ -11,7 +11,7 @@ Alixon Sattorov (Sattorov Alixon Sharifxon o'g'li) shaxsiy portfolio va blog say
 - Open Graph, Twitter Card, JSON-LD (Person / WebSite)
 
 Google Search Console da domenni tasdiqlang va sitemap yuboring:
-`https://blog.myimkon.uz/sitemap.xml`
+`https://myimkon.uz/sitemap.xml`
 
 ## Run
 
@@ -21,6 +21,8 @@ npm run dev
 ```
 
 ## Build
+
+`npm run build` tayyor HTML ham yaratadi (`scripts/prerender.mjs`), shuning uchun deploy faqat `dist/` papkasidan qilinadi.
 
 ```bash
 npm run build
